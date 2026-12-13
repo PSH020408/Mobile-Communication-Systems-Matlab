@@ -2,6 +2,8 @@
 
 **Author:** PARK, SEHO (Gachon University, Electronic Engineering)
 
+[Notion portfolio](https://www.notion.so/43535ef6f53181ebb399c85e6cbaa3dd)
+
 MATLAB experiments that rebuild a mobile communication link block by block, from bits and QAM to OFDM, synchronization, MIMO, and a simplified 5G NR downlink. The material follows the *Mobile Communication System* course (Fall 2026), three homework assignments with my own extensions, and a capstone link.
 
 ---
@@ -18,6 +20,20 @@ Textbooks lead with the equations. Here every experiment starts from a question 
 | 4 | **What does it decide?** The design choice that follows | CFO must be estimated to about 1 % of the subcarrier spacing → CP-based estimator (Step 4) |
 
 Each folder has a short write-up in [`docs/`](docs) that follows these four questions, with figures and the measured numbers.
+
+## How it was built: problem → idea → result → feedback
+
+**Idea → design → build → feedback → revise.** The rows below are the points where a result did not match what I expected, and what I changed.
+
+| Problem I saw | Idea and approach | What the result showed | What I changed next |
+| --- | --- | --- | --- |
+| Lecture formulas are easy to accept without knowing if I can use them | Treat each formula as a tool: predict a number first, then simulate it (four questions per step) | 33 steps reproduce the predicted numbers | Kept the same routine for the homework and the capstone |
+| ZF noise check gave 0.78 where theory says 1 (Part 5) | Suspected the statistic, not the receiver: 2×2 ZF noise enhancement has a heavy tail, so a ratio of sums is unstable | Averaging the per-sample ratio gave 1.007 | Check the distribution of a quantity before choosing how to average it |
+| Timing-offset SIR did not match a²/(1 − a²) and read −3 dB even for a pure rotation (HW 2) | Measure SIR after removing the best common gain, and average over 200 blocks instead of 3 | Simulation within 0.5 dB of theory | Used the same metric for the timing-tolerance extension |
+| I expected the ZF precoder to be clearly worse than the ZF receiver; the BER curves met at high SNR (HW 3) | Looked at the effective SNR statistics instead of forcing the expected answer | Mean gain 0.70 vs 0.99, but the same deep-fade tail (N·λ_min ~ Exp(1)) | Corrected my explanation: worse at low SNR, same diversity |
+| First end-to-end 5G NR run failed at 10 dB while the genie receiver had no errors (Capstone) | Compare realistic and genie receivers on the same channel to isolate the cause: a residual CFO rotated the channel across the slot, and one DMRS symbol could not track it | With a second DMRS and separate magnitude / phase interpolation, the loss fell to about 2 dB | Made two DMRS symbols the default and measured one vs two in S2 |
+| At very low SNR the synchronizer locked outside the slot and the simulation stopped (Capstone) | Treat it as what it is in a real modem: a lost slot | Throughput curve valid down to −5 dB | Sync failures are counted in the results instead of hidden |
+| Peak throughput stopped at 4.4 bit/s/Hz, far from capacity | Traced it to the single code rate, not to the receiver | 30–37 % of 2×2 capacity reached | Listed LDPC and a full MCS table as the next step |
 
 ## Where each topic sits in a 5G NR link
 
