@@ -17,3 +17,6 @@ Archive_Advanced/
 # course-provided homework code (not my work)
 hw2_p1_mcs_2026.m
 hw2_p2_mcs_2026.m
+
+# Generated result data (re-created by the scripts)
+*.mat
