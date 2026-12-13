@@ -1,0 +1,19 @@
+# Lecture materials (never upload)
+*.pdf
+
+# macOS
+.DS_Store
+
+# MATLAB autosave / temp
+*.asv
+*.m~
+slprj/
+
+# Run logs
+run_*_log.txt
+
+# Advanced material kept for homework-based extensions (not uploaded)
+Archive_Advanced/
+# course-provided homework code (not my work)
+hw2_p1_mcs_2026.m
+hw2_p2_mcs_2026.m
